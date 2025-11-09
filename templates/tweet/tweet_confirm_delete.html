@@ -1,0 +1,12 @@
+{% extends 'tweet/layout.html' %}
+
+{% block content %}
+  <h1>Confirm delete</h1>
+  <p>Are you sure you want to delete this tweet?</p>
+  <p><strong>{{ tweet.content }}</strong></p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Yes, delete</button>
+    <a class="btn btn-secondary" href="{% url 'tweet:detail' tweet.id %}">Cancel</a>
+  </form>
+{% endblock %}

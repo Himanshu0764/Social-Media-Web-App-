@@ -1,0 +1,15 @@
+{% extends 'tweet/layout.html' %}
+
+{% block content %}
+  <h1>{{ tweet.user.username }}'s tweet</h1>
+  <p>{{ tweet.content }}</p>
+  {% if tweet.image %}
+    <img src="{{ tweet.image.url }}" class="img-fluid" />
+  {% endif %}
+  <p class="text-muted">{{ tweet.created_at }}</p>
+  <a class="btn btn-secondary" href="{% url 'tweet:index' %}">Back</a>
+  {% if user == tweet.user %}
+    <a class="btn btn-primary" href="{% url 'tweet:edit' tweet.id %}">Edit</a>
+    <a class="btn btn-danger" href="{% url 'tweet:delete' tweet.id %}">Delete</a>
+  {% endif %}
+{% endblock %}

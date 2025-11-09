@@ -1,0 +1,11 @@
+{% extends 'tweet/layout.html' %}
+
+{% block content %}
+  <h1>{{ action }} Tweet</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">{{ action }}</button>
+    <a class="btn btn-secondary" href="{% url 'tweet:index' %}">Cancel</a>
+  </form>
+{% endblock %}
